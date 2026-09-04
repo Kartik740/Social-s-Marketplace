@@ -11,6 +11,13 @@ import ManageListings from './pages/ManageListings'
 import MyOrders from './pages/MyOrders'
 import LoadingPage from './pages/LoadingPage'
 import Navbar from './components/Navbar'
+import Layout from './pages/Admin/Layout'
+import Dashboard from './pages/Admin/Dashboard'
+import AllListings from './pages/Admin/AllListings'
+import CredentialChange from './pages/Admin/CredentialChange'
+import CredentialVerify from './pages/Admin/CredentialVerify'
+import Transactions from './pages/Admin/Transactions'
+import Withdrawal from './pages/Admin/Withdrawal'
 
 const App = () => {
   const {pathname} = useLocation();
@@ -27,8 +34,17 @@ const App = () => {
         <Route path='/messages' element={<Messages />} /> 
         <Route path='/my-orders' element={<MyOrders />} />
         <Route path='/loading' element={<LoadingPage />} />
-
+        <Route path='/admin' element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path='verify-credentials' element={<CredentialVerify />} />
+          <Route path='change-credentials' element={<CredentialChange />} />
+          <Route path='list-listings' element={<AllListings />} />
+          <Route path='transactions' element={<Transactions />} />
+          <Route path='withdrawal' element={<Withdrawal />} />
+        </Route>
       </Routes>
+
+      
     </div>
   )
 }
